@@ -1,31 +1,37 @@
 # skills
 
-Battle-tested Agent Skills, written and refined while using them for real. Works with [Hermes](https://github.com/NousResearch/hermes-agent), Claude Code, Codex and any agent that reads `SKILL.md` files (YAML frontmatter with `name` and `description`).
+[English version](README.en.md)
 
-## Skills
+Навыки (скиллы) для ИИ-агентов, проверенные в деле: каждый написан и доведен до ума на реальных задачах. Подходят для [Hermes](https://github.com/NousResearch/hermes-agent), Claude Code, Codex и любого агента, который читает файлы `SKILL.md` (YAML-шапка с `name` и `description`).
 
-### `browser/` - general browser automation, any site
+Ищешь телеграм-бота для своего бизнеса? Он лежит в соседнем репозитории [ai-business-kits](https://github.com/VasiliiKirillov/ai-business-kits), там все по-русски и по шагам.
 
-- **`browser-data-extraction`** - dump every DOM leaf-text node instead of fighting selectors or screenshots; drive React/Angular apps with real input events; iterate over many URL variants reliably.
-- **`web-checkout`** - the shape of any online purchase flow: multi-step forms, payment pages, declining upsells, verifying that a click actually did something. Full pitfalls list: shadow DOM, Angular/Zone.js clicks, cross-origin payment iframes, anti-bot walls, social-login popups, download interception via CDP.
+## Скиллы
 
-### `travel/` - airlines, built on top of `browser/`
+### `browser/` - автоматизация браузера, любой сайт
 
-- **`aeroflot-booking`** - buying a ticket on aeroflot.ru end to end, including the seat map decoded from CSS classes. Ships with `scripts/aeroflot_helpers.py`.
-- **`airline-online-check-in`** - checking in on an already-bought ticket. Carrier notes under `references/` (Aeroflot, Bangkok Airways).
+- **`browser-data-extraction`** - вытаскивать со страницы весь видимый текст разом, а не воевать с селекторами и скриншотами; управлять сайтами на React/Angular настоящими событиями ввода; надежно перебирать много вариантов URL.
+- **`web-checkout`** - как устроена любая онлайн-покупка: многошаговые формы, страницы оплаты, отказ от навязанных допродаж, проверка, что клик действительно сработал. Полный список подводных камней: shadow DOM, клики в Angular/Zone.js, платежные iframe с другого домена, антибот-заглушки, всплывающие окна входа через соцсети, перехват скачивания через CDP.
 
-### `finance/` - taxes and money admin
+### `travel/` - авиакомпании, на основе `browser/`
 
-- **`georgia-small-business-tax`** - monthly Georgian small-business (1%) tax declaration on rs.ge, done by a browser agent. You provide the SMS code and the final go-ahead; the agent never moves money.
+- **`aeroflot-booking`** - покупка билета на aeroflot.ru от начала до конца, включая схему мест в салоне, разобранную по CSS-классам. В комплекте `scripts/aeroflot_helpers.py`.
+- **`airline-online-check-in`** - онлайн-регистрация на уже купленный билет. Заметки по перевозчикам в `references/` (Аэрофлот, Bangkok Airways).
 
-## How to use
+### `finance/` - налоги и денежная рутина
 
-Copy a skill folder into your agent's skills directory (`~/.claude/skills/`, `~/.hermes/skills/`, ...) or hand the `SKILL.md` to your agent. Browser skills assume a CDP-driven Chrome and a vault-style mechanism for secrets; adapt the exact tool calls to your harness, the techniques transfer.
+- **`georgia-small-business-tax`** - ежемесячная декларация грузинского ИП со статусом малого бизнеса (налог 1%) на rs.ge, ее заполняет агент в браузере. От тебя только код из СМС и финальное "да"; деньги агент никуда не переводит.
 
-## What is not here
+## Как пользоваться
 
-Anything tied to one person's accounts, personal data or private infrastructure.
+Скопируй папку нужного скилла в папку скиллов своего агента (`~/.claude/skills/`, `~/.hermes/skills/` и т.п.) или просто дай агенту прочитать `SKILL.md`. Браузерные скиллы рассчитаны на Chrome, которым агент управляет через CDP, и на хранилище секретов вместо паролей в чате. Конкретные вызовы инструментов подгони под своего агента, сами приемы переносятся как есть.
 
-## License
+Сами скиллы написаны на английском: агенты читают его одинаково хорошо, а отвечать тебе будут на твоем языке.
 
-MIT - see [LICENSE](LICENSE).
+## Чего здесь нет
+
+Ничего, что привязано к чьим-то аккаунтам, личным данным или частной инфраструктуре.
+
+## Лицензия
+
+MIT, см. [LICENSE](LICENSE).
