@@ -20,6 +20,10 @@ Battle-tested Agent Skills, written and refined while using them for real. Works
 
 - **`georgia-small-business-tax`** - monthly Georgian small-business (1%) tax declaration on rs.ge, done by a browser agent. You provide the SMS code and the final go-ahead; the agent never moves money.
 
+### `video/` - video and YouTube
+
+- **`youtube-upload`** - upload videos and Shorts to YouTube from the terminal through the official API, no third-party libraries. The agent walks a non-technical person through Google Cloud setup, gets a token that does not die every 7 days, uploads one video or a whole batch from a table with scheduled publishing, sets thumbnails, edits titles. Covers the real-life pitfalls (wrong channel, "app not verified", auto-captions) and quota saving. Scripts `yt_auth.py` and `yt_api.py`.
+
 ## How to use
 
 Copy a skill folder into your agent's skills directory (`~/.claude/skills/`, `~/.hermes/skills/`, ...) or hand the `SKILL.md` to your agent. Browser skills assume a CDP-driven Chrome and a vault-style mechanism for secrets; adapt the exact tool calls to your harness, the techniques transfer.
